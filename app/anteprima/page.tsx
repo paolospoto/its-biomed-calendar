@@ -23,6 +23,7 @@ import ui from "@/components/calendar-ui/ui.module.css";
 import {
   course,
   eventsBetween,
+  getModule,
   lessons,
   lessonsBetween,
   moduleProgress,
@@ -47,7 +48,7 @@ export default function PreviewHomePage() {
   const next = upcoming[0];
   const test = nextTest();
 
-  const curriculum = moduleProgress().filter((m) => m.area !== "internship");
+  const curriculum = moduleProgress().filter((m) => m.area !== "internship" && getModule(m.module_id)?.in_curriculum);
   const planned = curriculum.reduce((acc, m) => acc + (m.planned_hours ?? 0), 0);
   const done = curriculum.reduce((acc, m) => acc + (m.done_hours ?? 0), 0);
   const scheduled = curriculum.reduce((acc, m) => acc + (m.scheduled_hours ?? 0), 0);
