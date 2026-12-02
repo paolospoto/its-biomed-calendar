@@ -9,7 +9,7 @@ export const admin: ShellUser = { role: "admin", courseLabel };
 
 export const navLinks = {
   home: "/anteprima",
-  modules: "/anteprima/moduli/31",
+  modules: "/anteprima/moduli",
   maintenance: "/anteprima/manutenzione",
 };
 

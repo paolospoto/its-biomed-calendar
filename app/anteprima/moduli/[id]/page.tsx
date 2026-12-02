@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AppShell } from "@/components/calendar-ui/AppShell";
 import {
@@ -57,7 +58,7 @@ export default async function PreviewModulePage({ params }: { params: Promise<{ 
   return (
     <AppShell user={student} active="modules" links={navLinks}>
       <nav className={s.breadcrumb} aria-label="Percorso">
-        <span>Moduli</span> › <strong>{shortModuleName(mod.name)}</strong>
+        <Link href="/anteprima/moduli">Moduli</Link> › <strong>{shortModuleName(mod.name)}</strong>
       </nav>
       <h1 className={`${ui.title} ${s.title}`}>{mod.name}</h1>
       <div className={s.tags}>

@@ -15,6 +15,7 @@ export const metadata: Metadata = {
 const SCREENS = [
   ["Login", "/anteprima/login"],
   ["Home", "/anteprima"],
+  ["Moduli", "/anteprima/moduli"],
   ["Modulo", "/anteprima/moduli/31"],
   ["Importa", "/anteprima/manutenzione"],
   ["Correzione riga", "/anteprima/manutenzione?riga=33"],
