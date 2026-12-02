@@ -8,7 +8,7 @@
   padding: 32px 36px;
   overflow: hidden;
   border-radius: 24px;
-  background: linear-gradient(120deg, #8f3c55 0%, #a8526b 60%, #b9677f 100%);
+  background: linear-gradient(120deg, var(--brand-strong) 0%, var(--brand) 100%);
   color: #fff;
 }
 

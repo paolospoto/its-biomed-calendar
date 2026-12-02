@@ -68,7 +68,7 @@ a.row:hover .name strong {
   height: 8px;
   overflow: hidden;
   border-radius: 999px;
-  background: #f1eaed;
+  background: var(--surface-2);
 }
 
 .bar span {

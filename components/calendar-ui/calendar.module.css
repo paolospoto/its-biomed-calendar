@@ -1,37 +1,17 @@
-.plum {
-  --tone: #7b4fb0;
-  --tone-bg: #efe6f7;
-  --tone-ink: #4e2a7a;
-}
-.rose {
-  --tone: #98445c;
-  --tone-bg: #f7e6eb;
-  --tone-ink: #6e2a3e;
-}
-.green {
-  --tone: #2f8a5b;
-  --tone-bg: #e3f3ea;
-  --tone-ink: #1d5e3c;
-}
-.slate {
-  --tone: #5c6b85;
-  --tone-bg: #e6e9f0;
-  --tone-ink: #36435a;
-}
-.amber {
-  --tone: #c4841f;
-  --tone-bg: #fcf0dc;
-  --tone-ink: #7a4f0c;
-}
-.blue {
-  --tone: #3e6fb0;
-  --tone-bg: #e3ecf8;
-  --tone-ink: #234a7c;
+.bordeaux {
+  --tone: #8c1c40;
+  --tone-bg: #e8d2d9;
+  --tone-ink: #3f0d1d;
 }
 .teal {
-  --tone: #23838a;
-  --tone-bg: #dff1f1;
-  --tone-ink: #14555a;
+  --tone: #2f8f93;
+  --tone-bg: #d5e9e9;
+  --tone-ink: #154042;
+}
+.sand {
+  --tone: #d9b88f;
+  --tone-bg: #f7f1e9;
+  --tone-ink: #625340;
 }
 
 .week {
@@ -221,11 +201,11 @@
   padding: 8px;
   border-right: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  background: #fdfbfc;
+  background: var(--surface);
 }
 
 .monthOut {
-  background: #f7f1f4;
+  background: var(--surface-2);
 }
 
 .monthOut .monthDay {
