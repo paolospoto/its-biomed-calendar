@@ -77,9 +77,9 @@ export default async function PreviewModulePage({ params }: { params: Promise<{ 
             value={percent(done, planned)}
             size={170}
             stroke={16}
-            color="#98445c"
-            track="#f5e6eb"
-            textColor="#98445c"
+            color="#8c1c40"
+            track="#f1e4e8"
+            textColor="#8c1c40"
           />
           <div className={s.progressBody}>
             <h2 className={ui.cardTitle}>Ore svolte sul totale previsto</h2>

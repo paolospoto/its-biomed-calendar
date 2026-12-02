@@ -1,14 +1,24 @@
 .root {
-  --brand: #98445c;
-  --brand-strong: #7f3249;
-  --brand-tint: #f5e6eb;
-  --brand-soft: #fbf3f6;
-  --ink: #2b1520;
-  --ink-2: #6f5b64;
-  --ink-3: #a1909a;
-  --bg: #faf7f8;
+  /* Palette 1: bordeaux accent, teal and sand secondaries, ice-white background */
+  --brand: #8c1c40;
+  --brand-strong: #691530;
+  --brand-tint: #f1e4e8;
+  --brand-soft: #f8f0f2;
+  --brand-line: #e8d2d9;
+  --teal: #2f8f93;
+  --teal-tint: #d5e9e9;
+  --teal-ink: #154042;
+  --sand: #d9b88f;
+  --sand-tint: #f7f1e9;
+  --sand-ink: #625340;
+  --ink: #2a1a22;
+  --ink-2: #675a60;
+  --ink-3: #9d9599;
+  --bg: #f3f9f9;
   --surface: #ffffff;
-  --line: #efe4e8;
+  --surface-2: #eaf2f2;
+  --line: #dde3e3;
+  --line-strong: #cbd6d6;
   --ok: #23804f;
   --ok-bg: #e3f4ea;
   --warn: #a5630f;
@@ -54,7 +64,7 @@
 }
 
 .bannerLinks a {
-  color: #f0c7d4;
+  color: var(--sand);
 }
 
 .bannerLinks a:hover {
@@ -65,7 +75,23 @@
 .shell {
   display: grid;
   grid-template-columns: 232px minmax(0, 1fr);
-  min-height: calc(100vh - 36px);
+}
+
+/* Lock the app shell to the viewport so the sidebar never scrolls: the banner
+   keeps its natural height, the shell takes the rest and only main scrolls. */
+.root:has(> .shell) {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.root:has(> .shell) > .shell {
+  flex: 1;
+  grid-template-rows: minmax(0, 1fr);
+  min-height: 0;
 }
 
 .sidebar {
@@ -75,12 +101,10 @@
   padding: 20px 16px;
   background: var(--surface);
   border-right: 1px solid var(--line);
-  position: sticky;
-  top: 0;
-  align-self: start;
-  height: 100vh;
+  box-sizing: border-box;
+  height: 100%;
+  min-height: 0;
   overflow-y: auto;
-  z-index: 10;
 }
 
 .logo {
@@ -123,6 +147,7 @@
   background: var(--brand-tint);
   color: var(--brand);
   font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--brand);
 }
 
 .navItemDisabled {
@@ -168,6 +193,8 @@
   max-width: none;
   margin: 0;
   padding: 32px 36px 48px;
+  min-height: 0;
+  overflow-y: auto;
 }
 
 .pageHeader {
@@ -236,7 +263,7 @@
 }
 
 .badgeNeutral {
-  background: #f1edef;
+  background: var(--surface-2);
   color: var(--ink-2);
 }
 
@@ -292,7 +319,7 @@
   display: flex;
   gap: 12px;
   padding: 16px 20px;
-  border: 1px solid #f0d5de;
+  border: 1px solid var(--brand-line);
   border-radius: var(--radius);
   background: var(--brand-soft);
   color: var(--ink);
@@ -362,7 +389,7 @@
   width: 100%;
   box-sizing: border-box;
   padding: 11px 14px;
-  border: 1px solid #e4d8dd;
+  border: 1px solid var(--line-strong);
   border-radius: 12px;
   background: var(--surface);
   color: var(--ink);
@@ -375,7 +402,7 @@
 }
 
 .input[readonly] {
-  background: #f4eff1;
+  background: var(--surface-2);
   color: var(--ink-2);
 }
 
@@ -420,6 +447,17 @@
     grid-template-columns: 1fr;
   }
 
+  .root:has(> .shell) {
+    display: block;
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+
+  .main {
+    overflow-y: visible;
+  }
+
   .sidebar {
     flex-direction: row;
     flex-wrap: wrap;
@@ -428,7 +466,6 @@
     border-right: none;
     border-bottom: 1px solid var(--line);
     height: auto;
-    max-height: 100vh;
   }
 
   .navGroup {

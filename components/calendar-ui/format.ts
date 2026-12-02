@@ -80,7 +80,7 @@ export function shortModuleName(name: string) {
 
 export const surname = (fullName: string) => fullName.split(" ")[0];
 
-export const MODULE_TONES = ["slate", "rose", "plum", "green", "amber", "blue", "teal"] as const;
+export const MODULE_TONES = ["bordeaux", "teal", "sand"] as const;
 export type ModuleTone = (typeof MODULE_TONES)[number];
 export const moduleTone = (moduleId: number): ModuleTone => MODULE_TONES[moduleId % MODULE_TONES.length];
 

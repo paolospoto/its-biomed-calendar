@@ -61,7 +61,7 @@
   margin-bottom: 12px;
   overflow: hidden;
   border-radius: 999px;
-  background: #f1eaed;
+  background: var(--surface-2);
 }
 
 .bar span {
@@ -71,7 +71,7 @@
 }
 
 .barScheduled {
-  background: #e8c4d0;
+  background: var(--brand-line);
 }
 
 .barDone {
@@ -100,7 +100,7 @@
 }
 
 .dotScheduled {
-  background: #e8c4d0;
+  background: var(--brand-line);
 }
 
 .testCard {

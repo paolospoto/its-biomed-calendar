@@ -73,7 +73,7 @@
 .stepLine {
   width: 48px;
   height: 1px;
-  background: #e2d3d9;
+  background: var(--line-strong);
 }
 
 .batch {
@@ -259,7 +259,7 @@
   margin: 4px 0 16px;
   padding: 10px 12px;
   border-radius: 10px;
-  background: #f4eff1;
+  background: var(--surface-2);
   color: var(--ink-2);
   font-size: 13px;
   letter-spacing: 0.02em;
