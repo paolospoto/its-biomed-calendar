@@ -61,11 +61,23 @@ PDF extraction lives in `api/extract_calendar.py` (Vercel Python function, packa
 
 The approved mockups are rebuilt as static pages under `/anteprima` (login, home, modules list, module, import review, row correction, calendar editing). They never call Supabase: the presentational components in `components/calendar-ui/` receive rows shaped like `types/database.types.ts`, read from `lib/preview/data.json`. Like the rest of the app, the pages are visible only after login.
 
-`lib/preview/data.json` is generated from the real calendars in `tests/fixtures/` with the parser, plus modules, semesters and planned hours transcribed from the scanned "Quadro orario". The reference date is fixed to 20 November 2026, 14:00, as in the mockups.
+`lib/preview/data.json` is generated from the real calendars in `tests/fixtures/` with the parser, plus the course data in `scripts/curriculum.py`. The reference date is fixed to 20 November 2026, 14:00, as in the mockups.
 
 ```bash
 python -m scripts.build_preview_data   # with the parser requirements installed
 ```
+
+### Course data (`scripts/curriculum.py`)
+
+The course, its modules (area, semesters, planned hours) and the calendar spelling variants are transcribed from the scanned "Quadro orario" (`tests/fixtures/programma Biomed 2025-27.pdf`), which the parser cannot read. Teachers, their aliases and each module's official teacher (most lesson hours) come from the calendars. Lessons that belong to no module of the quadro (EUROLINGUE, ASP_SICUREZZA) go to the module "Altri", outside the curriculum.
+
+The migration `supabase/migrations/20261202100100_seed_curriculum.sql` inserts this data, so the first import links every lesson. It is generated, not written by hand:
+
+```bash
+python -m scripts.build_seed_migration
+```
+
+Once applied, change the data with a new migration rather than by regenerating this one.
 
 ## Calendar parser
 

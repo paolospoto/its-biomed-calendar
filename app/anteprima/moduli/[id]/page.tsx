@@ -46,7 +46,8 @@ export default async function PreviewModulePage({ params }: { params: Promise<{ 
   const toPlan = Math.max(planned - scheduled, 0);
 
   const own = lessonsOfModule(mod.id);
-  const teachers = [...new Set(own.map((l) => teacherName(l.teacher_id)).filter(Boolean))];
+  // Official teacher first, then whoever else teaches the module's lessons.
+  const teachers = [...new Set([mod.teacher_id, ...own.map((l) => l.teacher_id)].map(teacherName).filter(Boolean))];
   const month = reference.date.slice(0, 7);
   const thisMonth = own.filter((l) => l.lesson_date.startsWith(month));
   const shown = thisMonth.length > 0 ? thisMonth : own.slice(-3);

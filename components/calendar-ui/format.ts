@@ -58,7 +58,12 @@ export const hours1 = (n: number) => decimal.format(n);
 export const hoursInt = (n: number) => integer.format(n);
 export const percent = (part: number, total: number) => (total > 0 ? Math.round((part / total) * 100) : 0);
 
-export const semesters = (list: number[]) => list.map((s) => ROMAN[s] ?? s).join(" – ");
+// Consecutive semesters read as a range ("I – III"), as in the quadro orario.
+export function semesters(list: number[]) {
+  const roman = list.map((s) => ROMAN[s] ?? String(s));
+  const consecutive = list.every((s, i) => i === 0 || s === list[i - 1] + 1);
+  return consecutive && list.length > 1 ? `${roman[0]} – ${roman.at(-1)}` : roman.join(", ");
+}
 
 export const AREA_LABEL: Record<Enums<"module_area">, string> = {
   theory: "Teoria/aula",

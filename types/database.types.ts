@@ -364,6 +364,7 @@ export type Database = {
           planned_hours: number | null;
           semesters: number[];
           sort_order: number | null;
+          teacher_id: number | null;
         };
         ComputedFields: never;
         Insert: {
@@ -375,6 +376,7 @@ export type Database = {
           planned_hours?: number | null;
           semesters?: number[];
           sort_order?: number | null;
+          teacher_id?: number | null;
         };
         Update: {
           area?: Database["public"]["Enums"]["module_area"];
@@ -385,6 +387,7 @@ export type Database = {
           planned_hours?: number | null;
           semesters?: number[];
           sort_order?: number | null;
+          teacher_id?: number | null;
         };
         Relationships: [
           {
@@ -392,6 +395,13 @@ export type Database = {
             columns: ["course_id"];
             isOneToOne: false;
             referencedRelation: "course";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "module_teacher_id_fkey";
+            columns: ["teacher_id"];
+            isOneToOne: false;
+            referencedRelation: "teacher";
             referencedColumns: ["id"];
           },
         ];
