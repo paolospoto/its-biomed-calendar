@@ -2,16 +2,13 @@ import Link from "next/link";
 import { AppShell } from "@/components/calendar-ui/AppShell";
 import {
   AREA_LABEL,
-  hoursInt,
-  inDays,
   percent,
   semesters,
   shortModuleName,
-  weekdayDate,
 } from "@/components/calendar-ui/format";
 import { Icon } from "@/components/calendar-ui/icons";
 import ui from "@/components/calendar-ui/ui.module.css";
-import { getModule, moduleProgress, reference, upcomingLessons } from "@/lib/preview/data";
+import { getModule, moduleProgress } from "@/lib/preview/data";
 import { navLinks, student } from "../_view";
 import s from "./modules.module.css";
 
@@ -19,8 +16,7 @@ export default function PreviewModulesPage() {
   const rows = moduleProgress()
     .map((p) => {
       const mod = getModule(p.module_id)!;
-      const next = upcomingLessons(p.module_id)[0];
-      return { p, mod, next, pct: percent(p.done_hours ?? 0, p.planned_hours ?? 0) };
+      return { mod, pct: percent(p.done_hours ?? 0, p.planned_hours ?? 0) };
     })
     .sort((a, b) => a.mod.name.localeCompare(b.mod.name, "it"));
 
@@ -36,11 +32,10 @@ export default function PreviewModulesPage() {
       <section className={`${ui.card} ${s.list}`}>
         <div className={`${s.row} ${s.head}`} aria-hidden="true">
           <span>Modulo</span>
-          <span className={s.next}>Prossima lezione</span>
-          <span className={s.progress}>Completamento</span>
+          <span>Completamento</span>
         </div>
         <ul>
-          {rows.map(({ p, mod, next, pct }) => (
+          {rows.map(({ mod, pct }) => (
             <li key={mod.id}>
               <Link href={`/anteprima/moduli/${mod.id}`} className={s.row}>
                 <span className={s.name}>
@@ -50,24 +45,11 @@ export default function PreviewModulesPage() {
                     {mod.semesters.length > 0 && ` · Semestri ${semesters(mod.semesters)}`}
                   </span>
                 </span>
-                <span className={s.next}>
-                  {next ? (
-                    <>
-                      <strong>{weekdayDate(next.lesson_date)}</strong>
-                      <span className={ui.muted}>{inDays(reference.date, next.lesson_date)}</span>
-                    </>
-                  ) : (
-                    <span className={ui.muted}>Nessuna a calendario</span>
-                  )}
-                </span>
                 <span className={s.progress}>
-                  <strong>{pct}%</strong>
                   <span className={s.bar}>
                     <span style={{ width: `${Math.min(pct, 100)}%` }} />
                   </span>
-                  <span className={ui.muted}>
-                    {hoursInt(p.done_hours ?? 0)} / {p.planned_hours ? hoursInt(p.planned_hours) : "—"} ore
-                  </span>
+                  <strong className={s.pct}>{pct}%</strong>
                 </span>
                 <Icon name="arrowRight" size={16} />
               </Link>
@@ -78,3 +60,4 @@ export default function PreviewModulesPage() {
     </AppShell>
   );
 }
+

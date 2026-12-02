@@ -65,7 +65,23 @@
 .shell {
   display: grid;
   grid-template-columns: 232px minmax(0, 1fr);
-  min-height: calc(100vh - 36px);
+}
+
+/* Lock the app shell to the viewport so the sidebar never scrolls: the banner
+   keeps its natural height, the shell takes the rest and only main scrolls. */
+.root:has(> .shell) {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.root:has(> .shell) > .shell {
+  flex: 1;
+  grid-template-rows: minmax(0, 1fr);
+  min-height: 0;
 }
 
 .sidebar {
@@ -75,12 +91,10 @@
   padding: 20px 16px;
   background: var(--surface);
   border-right: 1px solid var(--line);
-  position: sticky;
-  top: 0;
-  align-self: start;
-  height: 100vh;
+  box-sizing: border-box;
+  height: 100%;
+  min-height: 0;
   overflow-y: auto;
-  z-index: 10;
 }
 
 .logo {
@@ -168,6 +182,8 @@
   max-width: none;
   margin: 0;
   padding: 32px 36px 48px;
+  min-height: 0;
+  overflow-y: auto;
 }
 
 .pageHeader {
@@ -420,6 +436,17 @@
     grid-template-columns: 1fr;
   }
 
+  .root:has(> .shell) {
+    display: block;
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+
+  .main {
+    overflow-y: visible;
+  }
+
   .sidebar {
     flex-direction: row;
     flex-wrap: wrap;
@@ -428,7 +455,6 @@
     border-right: none;
     border-bottom: 1px solid var(--line);
     height: auto;
-    max-height: 100vh;
   }
 
   .navGroup {
